@@ -234,6 +234,8 @@ Dos requisitos acima, a versão entregue cobre todos os essenciais e a busca (de
 | **Validação** | Campos obrigatórios, data válida e não futura, utilidade de 1 a 5 |
 | **Tecnologia** | Python 3 e Flask |
 
+Link do project modelo canva:
+https://www.figma.com/design/MYwdnGhdUOgoQElnX3L5bM/Problem-Canvas-%E2%80%94-Di%C3%A1rio-de-Uso-de-IA?node-id=0-1&t=onkHSEEDggJZJuTl-0
 ### Esboço das telas (protótipo não funcional)
 
 As 3 funcionalidades essenciais que escolhi mostrar: cadastrar, listar e a mensagem de erro.
