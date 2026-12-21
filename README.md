@@ -46,3 +46,21 @@ O sistema contará com validação dos campos obrigatórios, das datas e das not
 
 ## Armazenamento
 Todos os registros serão armazenados localmente utilizando SQLite.
+
+---
+
+## 📚 Documentação do Projeto
+
+Abaixo estão organizadas as etapas de desenvolvimento do projeto.
+
+### Etapas 1 a 6
+
+A documentação completa está disponível em:
+
+➡️ [Visualizar todas as etapas](ETAPAS.md)
+
+### Materiais Visuais
+
+Os registros das atividades, pesquisas, canvas e protótipos estão disponíveis na pasta:
+
+➡️ [Acessar documentos e imagens](docs/)
