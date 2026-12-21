@@ -226,7 +226,5 @@ o nosso produto **pede uma reflexão rápida a cada registro e prepara o terreno
 
 Usei o Claude (Anthropic) neste projeto. Ele me ajudou a:
 
-- ler as páginas da disciplina e organizar os documentos das etapas 1 a 6 nos modelos pedidos;
 - buscar e resumir as duas fontes do desk research (o Anthropic Education Report e o artigo de Lee et al., CHI 2025), citadas acima com link;
 - escrever o código do CRUD (Flask e SQLite) e os testes das quatro operações e das validações;
-- gerar as imagens das telas a partir do próprio app, com dados de exemplo.
