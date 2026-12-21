@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<form method="get" style="display:flex;gap:.5rem;margin:1rem 0">
+  <input name="q" value="{{ q }}" placeholder="Buscar por ferramenta ou finalidade">
+  <button class="btn sec" type="submit" style="width:auto">Buscar</button>
+  <a class="btn" href="{{ url_for('cadastrar') }}" style="white-space:nowrap">+ Novo</a>
+</form>
+{% if registros %}
+<table>
+  <tr><th>Data</th><th>Ferramenta</th><th>Finalidade</th><th>Utilidade</th><th>Aprendizado</th><th></th></tr>
+  {% for r in registros %}
+  <tr>
+    <td>{{ r.data }}</td><td>{{ r.ferramenta }}</td><td>{{ r.finalidade }}</td>
+    <td>{{ '★' * r.utilidade }}{{ '☆' * (5 - r.utilidade) }}</td>
+    <td>{{ r.aprendizado }}</td>
+    <td style="white-space:nowrap">
+      <a class="btn sec" href="{{ url_for('editar', registro_id=r.id) }}">Editar</a>
+      <form class="inline" method="post" action="{{ url_for('excluir', registro_id=r.id) }}"
+            onsubmit="return confirm('Excluir este registro?')">
+        <button class="btn del" type="submit">Excluir</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p class="vazio">Nenhum registro ainda. Clique em “+ Novo” para começar.</p>
+{% endif %}
+{% endblock %}

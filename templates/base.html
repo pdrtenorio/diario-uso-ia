@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diário de Uso de IA</title>
+  <style>
+    body{font-family:system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;color:#1f2937}
+    h1 a{color:inherit;text-decoration:none}
+    table{width:100%;border-collapse:collapse;margin-top:1rem}
+    th,td{text-align:left;padding:.5rem;border-bottom:1px solid #e5e7eb;vertical-align:top}
+    .btn{display:inline-block;padding:.4rem .8rem;border:1px solid #2563eb;border-radius:6px;background:#2563eb;color:#fff;text-decoration:none;cursor:pointer;font-size:.9rem}
+    .btn.sec{background:#fff;color:#2563eb}
+    .btn.del{background:#dc2626;border-color:#dc2626}
+    .flash{padding:.6rem .8rem;border-radius:6px;margin:.5rem 0}
+    .flash.ok{background:#dcfce7}.flash.erro{background:#fee2e2}
+    label{display:block;margin-top:.8rem;font-weight:600}
+    input,textarea,select{width:100%;padding:.5rem;border:1px solid #d1d5db;border-radius:6px;font:inherit;box-sizing:border-box}
+    form.inline{display:inline-block;width:auto;margin:0}
+    form.inline button{width:auto}
+    td:last-child{white-space:nowrap}
+    .vazio{color:#6b7280;margin-top:1.5rem}
+  </style>
+</head>
+<body>
+  <h1><a href="{{ url_for('listar') }}">📓 Diário de Uso de IA</a></h1>
+  {% for cat, msg in get_flashed_messages(with_categories=true) %}
+    <div class="flash {{ cat }}">{{ msg }}</div>
+  {% endfor %}
+  {% block conteudo %}{% endblock %}
+</body>
+</html>

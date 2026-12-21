@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<h2>{{ titulo }}</h2>
+<form method="post">
+  <label for="data">Data</label>
+  <input type="date" id="data" name="data" value="{{ r['data'] }}" required>
+
+  <label for="ferramenta">Ferramenta de IA</label>
+  <input id="ferramenta" name="ferramenta" value="{{ r['ferramenta'] or '' }}" placeholder="ChatGPT, Claude, Copilot..." required>
+
+  <label for="finalidade">Para que usei</label>
+  <textarea id="finalidade" name="finalidade" rows="2" required>{{ r['finalidade'] or '' }}</textarea>
+
+  <label for="utilidade">Utilidade (1 a 5)</label>
+  <select id="utilidade" name="utilidade">
+    {% for n in range(1, 6) %}
+    <option value="{{ n }}" {% if r['utilidade']|int == n %}selected{% endif %}>{{ n }}</option>
+    {% endfor %}
+  </select>
+
+  <label for="aprendizado">O que aprendi / observações</label>
+  <textarea id="aprendizado" name="aprendizado" rows="3">{{ r['aprendizado'] or '' }}</textarea>
+
+  <p style="margin-top:1rem">
+    <button class="btn" type="submit" style="width:auto">Salvar</button>
+    <a class="btn sec" href="{{ url_for('listar') }}">Cancelar</a>
+  </p>
+</form>
+{% endblock %}
